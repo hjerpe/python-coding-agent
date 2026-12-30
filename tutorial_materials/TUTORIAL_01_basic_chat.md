@@ -44,11 +44,13 @@ Send messages to Claude with `client.messages.create()`:
 
 ```python
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
-    max_tokens=1024,
+    model="claude-sonnet-5-6",
+    max_tokens=16000,
     messages=conversation
 )
 ```
+
+`max_tokens` is the limit for one response. The model thinks before it answers, and that counts towards the limit too, so a low value can cut the answer off.
 
 ### Response Structure
 
@@ -151,8 +153,8 @@ Inside the loop, call `client.messages.create()`:
 
 ```python
 response = self.client.messages.create(
-    model="claude-sonnet-4-20250514",
-    max_tokens=1024,
+    model="claude-sonnet-5-6",
+    max_tokens=16000,
     messages=conversation
 )
 ```
@@ -171,7 +173,7 @@ for block in response.content:
         print(f"\nAssistant: {block.text}")
 ```
 
-**Why**: The response content is a list of blocks (text, tool_use, etc.).
+**Why**: The response content is a list of blocks. Besides text there can be `thinking` and `tool_use` blocks. Print only the text, but keep every block in the conversation, because the API expects them back unchanged.
 
 ### Step 6: Add Debug Logging
 

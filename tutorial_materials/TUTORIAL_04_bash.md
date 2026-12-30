@@ -249,7 +249,7 @@ Run the agent:
 
 ```bash
 cd /path/to/agents
-uv run python agent_04_bash_exercise.py --verbose
+uv run python agents/agent_04_bash_exercise.py --verbose
 ```
 
 **Test cases:**
