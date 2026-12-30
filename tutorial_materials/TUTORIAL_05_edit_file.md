@@ -161,7 +161,7 @@ preview = old_str[:50] + "..." if len(old_str) > 50 else old_str
 Run the agent:
 
 ```bash
-uv run python agent_05_edit_exercise.py --verbose
+uv run python agents/agent_05_edit_exercise.py --verbose
 ```
 
 **Test cases:**

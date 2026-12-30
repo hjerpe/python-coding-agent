@@ -438,8 +438,8 @@ class Agent:
 
                     # Call the API with tools
                     response = self.client.messages.create(
-                        model="claude-sonnet-4-20250514",
-                        max_tokens=1024,
+                        model="claude-sonnet-5-6",
+                        max_tokens=16000,
                         messages=conversation,
                         tools=self.tools,
                     )

@@ -46,8 +46,8 @@ load_dotenv()  # Load API key from .env file
 
 client = anthropic.Anthropic()  # Uses ANTHROPIC_API_KEY from environment
 response = client.messages.create(
-    model="claude-sonnet-4-20250514",
-    max_tokens=1024,
+    model="claude-sonnet-5-6",
+    max_tokens=16000,
     messages=[{"role": "user", "content": "Hello!"}]
 )
 ```
@@ -114,6 +114,12 @@ Get your API key from [console.anthropic.com](https://console.anthropic.com) and
 
 ```bash
 echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
+```
+
+The agents read the key from the environment. Tell `uv run` to load the file, once in each new terminal:
+
+```bash
+export UV_ENV_FILE=.env
 ```
 
 **Important**: Add `.env` to your `.gitignore` to avoid committing your API key:
@@ -197,8 +203,12 @@ uv pip install python-dotenv
 
 1. Check if the `.env` file exists and contains your key: `cat .env`
 2. Verify the key format starts with `sk-ant-`
-3. Make sure you're calling `load_dotenv()` before creating the client
+3. Run `export UV_ENV_FILE=.env` in this terminal, from the project folder, and start the agent with `uv run`
 4. Check your quota at [console.anthropic.com](https://console.anthropic.com)
+
+### A 404 error that names the model
+
+The model may have been retired. Choose a current one from the [list of models](https://platform.claude.com/docs/en/about-claude/models/overview) and change `model=` in the agent.
 
 ### Python Version Issues
 

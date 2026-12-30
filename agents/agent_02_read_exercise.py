@@ -117,8 +117,8 @@ class Agent:
 
                 while True:
                     # TODO: Call self.client.messages.create() with:
-                    # - model="claude-sonnet-4-20250514"
-                    # - max_tokens=1024
+                    # - model="claude-sonnet-5-6"
+                    # - max_tokens=16000
                     # - messages=conversation
                     # - tools=self.tools
                     response = None  # Replace with API call
